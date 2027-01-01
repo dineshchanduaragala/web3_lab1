@@ -14,6 +14,8 @@
 
 <body>
 
+    <!-- HEADER -->
+
     <header class="header">
         <div class="container">
             <span class="eyebrow">WEB3 WITH BLOCKCHAIN</span>
@@ -22,22 +24,24 @@
         </div>
     </header>
 
+    <!-- NAVIGATION -->
+
     <nav class="navigation">
         <div class="container nav-links">
             <a href="#hash">SHA-256</a>
-            <a href="#avalanche">Avalanche</a>
+            <a href="#avalanche">Avalanche Effect</a>
             <a href="#file">File Hashing</a>
             <a href="#performance">Performance</a>
             <a href="#comparison">Comparison</a>
-            <a href="#blockchain">Blockchain</a>
         </div>
     </nav>
 
     <main class="container">
 
-        <!-- EXPERIMENT INFORMATION -->
+        <!-- EXPERIMENT OVERVIEW -->
 
         <section class="overview">
+
             <div class="stat">
                 <span>Hash Output</span>
                 <strong>256 Bits</strong>
@@ -57,9 +61,10 @@
                 <span>Compression Rounds</span>
                 <strong>64</strong>
             </div>
+
         </section>
 
-        <!-- TASK 1 -->
+        <!-- TASK 1: SHA-256 HASH GENERATION -->
 
         <section class="card" id="hash">
 
@@ -75,21 +80,24 @@
             <label for="hashInput">Input Message</label>
 
             <textarea id="hashInput"
-                placeholder="Enter your message..."
-                rows="4">hello</textarea>
+                      placeholder="Enter your message..."
+                      rows="4">hello</textarea>
 
             <div class="actions">
+
                 <button onclick="generateHash()">
                     Generate SHA-256
                 </button>
 
                 <button class="secondary"
-                    onclick="clearHash()">
+                        onclick="clearHash()">
                     Clear
                 </button>
+
             </div>
 
             <div class="output">
+
                 <label>SHA-256 Digest</label>
 
                 <div class="hash-value" id="hashOutput">
@@ -99,14 +107,15 @@
                 <p class="metadata" id="hashMeta"></p>
 
                 <button class="secondary small"
-                    onclick="copyHash('hashOutput')">
+                        onclick="copyHash('hashOutput')">
                     Copy Hash
                 </button>
+
             </div>
 
         </section>
 
-        <!-- TASK 2 -->
+        <!-- TASK 2: AVALANCHE EFFECT -->
 
         <section class="card" id="avalanche">
 
@@ -122,37 +131,44 @@
             <div class="two-columns">
 
                 <div>
+
                     <label for="originalInput">
                         Original Message
                     </label>
 
                     <textarea id="originalInput"
-                        rows="3">hello</textarea>
+                              rows="3">hello</textarea>
+
                 </div>
 
                 <div>
+
                     <label for="modifiedInput">
                         Modified Message
                     </label>
 
                     <textarea id="modifiedInput"
-                        rows="3">Hello</textarea>
+                              rows="3">Hello</textarea>
+
                 </div>
 
             </div>
 
             <div class="actions">
+
                 <button onclick="compareAvalanche()">
                     Compare Hashes
                 </button>
 
                 <button class="secondary"
-                    onclick="modifyCharacter()">
+                        onclick="modifyCharacter()">
                     Change One Character
                 </button>
+
             </div>
 
             <div class="output">
+
                 <label>Original SHA-256</label>
 
                 <div class="hash-value"
@@ -162,9 +178,11 @@
 
                 <div class="hash-value"
                      id="modifiedHash">—</div>
+
             </div>
 
             <div class="three-columns">
+
                 <div class="stat">
                     <span>Changed Bits</span>
                     <strong id="changedBits">0</strong>
@@ -179,6 +197,7 @@
                     <span>Difference</span>
                     <strong id="difference">0%</strong>
                 </div>
+
             </div>
 
             <div class="progress">
@@ -188,15 +207,15 @@
             <div class="bit-grid" id="bitGrid"></div>
 
             <p class="metadata">
-                Red: changed bits |
-                Green: unchanged bits
+                Red: Changed bits |
+                Green: Unchanged bits
             </p>
 
             <p class="status" id="avalancheStatus"></p>
 
         </section>
 
-        <!-- TASK 3 -->
+        <!-- TASK 3: TEXT FILE HASHING -->
 
         <section class="card" id="file">
 
@@ -212,20 +231,23 @@
             <label for="fileInput">Select Text File</label>
 
             <input type="file"
-                id="fileInput"
-                accept=".txt,text/plain">
+                   id="fileInput"
+                   accept=".txt,text/plain">
 
             <p class="metadata">
                 Supported format: .txt | Maximum: 10 MB
             </p>
 
             <div class="actions">
+
                 <button onclick="generateFileHash()">
                     Generate File Hash
                 </button>
+
             </div>
 
             <div class="output">
+
                 <p id="fileDetails"></p>
 
                 <label>File SHA-256 Digest</label>
@@ -235,14 +257,15 @@
                 </div>
 
                 <button class="secondary small"
-                    onclick="copyHash('fileHash')">
+                        onclick="copyHash('fileHash')">
                     Copy Hash
                 </button>
+
             </div>
 
         </section>
 
-        <!-- TASK 4 -->
+        <!-- TASK 4: PERFORMANCE MEASUREMENT -->
 
         <section class="card" id="performance">
 
@@ -256,10 +279,12 @@
             </p>
 
             <div class="actions">
+
                 <button id="benchmarkButton"
-                    onclick="runPerformance()">
+                        onclick="runPerformance()">
                     Run Performance Test
                 </button>
+
             </div>
 
             <p class="metadata" id="performanceMeta">
@@ -269,6 +294,7 @@
             <div class="table-wrapper">
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>S.No</th>
@@ -286,6 +312,7 @@
                             </td>
                         </tr>
                     </tbody>
+
                 </table>
 
             </div>
@@ -295,7 +322,7 @@
 
         </section>
 
-        <!-- POST-LAB -->
+        <!-- POST-LAB: ALGORITHM COMPARISON -->
 
         <section class="card" id="comparison">
 
@@ -311,34 +338,52 @@
             <label for="compareInput">Input Message</label>
 
             <textarea id="compareInput"
-                rows="3">hello</textarea>
+                      rows="3">hello</textarea>
 
             <div class="actions">
+
                 <button onclick="compareAlgorithms()">
                     Compare Algorithms
                 </button>
+
             </div>
 
             <div class="two-columns">
 
                 <div class="output">
+
                     <h3>SHA-256</h3>
+
                     <p class="metadata">
                         Used in Bitcoin
                     </p>
 
                     <div class="hash-value"
                          id="shaCompare">—</div>
+
+                    <button class="secondary small"
+                            onclick="copyHash('shaCompare')">
+                        Copy Hash
+                    </button>
+
                 </div>
 
                 <div class="output">
+
                     <h3>Keccak-256</h3>
+
                     <p class="metadata">
                         Used in Ethereum
                     </p>
 
                     <div class="hash-value"
                          id="keccakCompare">—</div>
+
+                    <button class="secondary small"
+                            onclick="copyHash('keccakCompare')">
+                        Copy Hash
+                    </button>
+
                 </div>
 
             </div>
@@ -346,7 +391,9 @@
             <p class="status" id="compareStatus"></p>
 
             <div class="table-wrapper">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>Property</th>
@@ -356,6 +403,13 @@
                     </thead>
 
                     <tbody>
+
+                        <tr>
+                            <td>Algorithm Family</td>
+                            <td>SHA-2</td>
+                            <td>Keccak</td>
+                        </tr>
+
                         <tr>
                             <td>Output Size</td>
                             <td>256 bits</td>
@@ -385,141 +439,10 @@
                             <td>Bitcoin</td>
                             <td>Ethereum</td>
                         </tr>
+
                     </tbody>
+
                 </table>
-            </div>
-
-        </section>
-
-        <!-- BLOCKCHAIN VALIDATION -->
-
-        <section class="card" id="blockchain">
-
-            <span class="task-label">
-                ADDITIONAL EXPERIMENT
-            </span>
-
-            <h2>Blockchain Block Validation</h2>
-
-            <p class="description">
-                Create blocks, link them using SHA-256
-                hashes and detect unauthorized changes.
-            </p>
-
-            <form id="blockForm">
-
-                <label for="blockData">
-                    Transaction Data
-                </label>
-
-                <input type="text"
-                    id="blockData"
-                    value="Payment Transaction"
-                    required>
-
-                <div class="two-columns">
-
-                    <div>
-                        <label for="sender">Sender</label>
-
-                        <input type="text"
-                            id="sender"
-                            value="Alice"
-                            required>
-                    </div>
-
-                    <div>
-                        <label for="receiver">Receiver</label>
-
-                        <input type="text"
-                            id="receiver"
-                            value="Bob"
-                            required>
-                    </div>
-
-                    <div>
-                        <label for="amount">Amount (INR)</label>
-
-                        <input type="number"
-                            id="amount"
-                            value="500"
-                            min="0.01"
-                            step="0.01"
-                            required>
-                    </div>
-
-                    <div>
-                        <label for="nonce">Nonce</label>
-
-                        <input type="number"
-                            id="nonce"
-                            value="1"
-                            min="0"
-                            step="1"
-                            required>
-                    </div>
-
-                </div>
-
-                <div class="actions">
-                    <button type="submit">
-                        Add Block
-                    </button>
-
-                    <button type="button"
-                        class="secondary"
-                        onclick="validateChain()">
-                        Validate Blockchain
-                    </button>
-
-                    <button type="button"
-                        class="danger"
-                        onclick="resetChain()">
-                        Reset Blockchain
-                    </button>
-                </div>
-
-            </form>
-
-            <div class="status" id="chainStatus">
-                Loading blockchain...
-            </div>
-
-            <div class="blockchain-list"
-                 id="blockchainList"></div>
-
-            <div class="tamper-panel">
-
-                <h3>Tampering Demonstration</h3>
-
-                <p class="description">
-                    Modify a block without updating its hash.
-                </p>
-
-                <label for="tamperIndex">
-                    Select Block
-                </label>
-
-                <select id="tamperIndex">
-                    <option value="">
-                        No transaction blocks available
-                    </option>
-                </select>
-
-                <label for="tamperData">
-                    Modified Data
-                </label>
-
-                <input type="text"
-                    id="tamperData"
-                    value="Unauthorized Transaction">
-
-                <div class="actions">
-                    <button class="danger"
-                        onclick="tamperBlock()">
-                        Tamper Block
-                    </button>
-                </div>
 
             </div>
 
@@ -527,12 +450,20 @@
 
     </main>
 
+    <!-- NOTIFICATION -->
+
     <div id="toast" class="toast" role="status"></div>
 
+    <!-- FOOTER -->
+
     <footer>
+
         <p>Experiment 01 — SHA-256 Hash Algorithm</p>
+
         <p>Web3 with Blockchain | B.Tech CSE</p>
+
         <p>Node.js · Express · JavaScript · Cryptography</p>
+
     </footer>
 
 </body>

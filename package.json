@@ -20,5 +20,13 @@
     "express": "^5.3.0",
     "js-sha3": "^0.16.0",
     "multer": "^2.5.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dineshchanduaragala/web3_lab1.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dineshchanduaragala/web3_lab1/issues"
+  },
+  "homepage": "https://github.com/dineshchanduaragala/web3_lab1#readme"
 }

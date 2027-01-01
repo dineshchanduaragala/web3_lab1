@@ -6,9 +6,9 @@
 const $ = (id) => document.getElementById(id);
 
 let toastTimer;
-let currentBlockchain = [];
 
 async function api(url, options = {}) {
+
     const response = await fetch(url, options);
     const data = await response.json();
 
@@ -22,6 +22,7 @@ async function api(url, options = {}) {
 }
 
 function postJSON(url, body = {}) {
+
     return api(url, {
         method: "POST",
         headers: {
@@ -31,7 +32,12 @@ function postJSON(url, body = {}) {
     });
 }
 
+// ==========================================
+// NOTIFICATION
+// ==========================================
+
 function notify(message, isError = false) {
+
     const toast = $("toast");
 
     toast.textContent = message;
@@ -47,7 +53,12 @@ function notify(message, isError = false) {
     }, 3500);
 }
 
+// ==========================================
+// STATUS DISPLAY
+// ==========================================
+
 function showStatus(id, message, valid) {
+
     const element = $(id);
 
     element.textContent = message;
@@ -57,7 +68,12 @@ function showStatus(id, message, valid) {
         : "status invalid";
 }
 
+// ==========================================
+// COPY HASH
+// ==========================================
+
 async function copyHash(id) {
+
     const hash = $(id).textContent.trim();
 
     if (!/^[a-f0-9]{64}$/.test(hash)) {
@@ -66,9 +82,13 @@ async function copyHash(id) {
     }
 
     try {
+
         await navigator.clipboard.writeText(hash);
+
         notify("Hash copied successfully.");
+
     } catch {
+
         notify("Unable to copy hash.", true);
     }
 }
@@ -78,7 +98,9 @@ async function copyHash(id) {
 // ==========================================
 
 async function generateHash() {
+
     try {
+
         const message = $("hashInput").value;
 
         const result = await postJSON("/api/hash", {
@@ -95,11 +117,15 @@ async function generateHash() {
         notify("SHA-256 generated successfully.");
 
     } catch (error) {
+
         notify(error.message, true);
     }
 }
 
+// CLEAR HASH
+
 function clearHash() {
+
     $("hashInput").value = "";
 
     $("hashOutput").textContent =
@@ -115,11 +141,13 @@ function clearHash() {
 // ==========================================
 
 function modifyCharacter() {
+
     const original = Array.from(
         $("originalInput").value
     );
 
     if (original.length === 0) {
+
         notify("Enter an original message.", true);
         return;
     }
@@ -131,7 +159,10 @@ function modifyCharacter() {
     notify("One character modified.");
 }
 
+// HEXADECIMAL TO BINARY
+
 function hexToBinary(hex) {
+
     return Array.from(hex)
         .map((character) =>
             parseInt(character, 16)
@@ -141,7 +172,10 @@ function hexToBinary(hex) {
         .join("");
 }
 
+// DISPLAY BIT COMPARISON
+
 function displayBitGrid(hash1, hash2) {
+
     const binary1 = hexToBinary(hash1);
     const binary2 = hexToBinary(hash2);
 
@@ -150,6 +184,7 @@ function displayBitGrid(hash1, hash2) {
     grid.replaceChildren();
 
     for (let i = 0; i < 256; i++) {
+
         const bit = document.createElement("div");
 
         const changed = binary1[i] !== binary2[i];
@@ -166,8 +201,12 @@ function displayBitGrid(hash1, hash2) {
     }
 }
 
+// COMPARE ORIGINAL AND MODIFIED HASHES
+
 async function compareAvalanche() {
+
     try {
+
         const original = $("originalInput").value;
         const modified = $("modifiedInput").value;
 
@@ -209,16 +248,19 @@ async function compareAvalanche() {
         );
 
     } catch (error) {
+
         notify(error.message, true);
     }
 }
 
 // ==========================================
-// TASK 3: FILE HASHING
+// TASK 3: TEXT FILE HASHING
 // ==========================================
 
 async function generateFileHash() {
+
     try {
+
         const file = $("fileInput").files[0];
 
         if (!file) {
@@ -251,15 +293,19 @@ async function generateFileHash() {
         notify("File hash generated successfully.");
 
     } catch (error) {
+
         notify(error.message, true);
     }
 }
 
 // ==========================================
-// TASK 4: PERFORMANCE TEST
+// TASK 4: PERFORMANCE MEASUREMENT
 // ==========================================
 
+// DISPLAY PERFORMANCE CHART
+
 function displayPerformanceChart(results) {
+
     const chart = $("performanceChart");
 
     chart.replaceChildren();
@@ -270,6 +316,7 @@ function displayPerformanceChart(results) {
     );
 
     results.forEach((item) => {
+
         const row = document.createElement("div");
         row.className = "chart-row";
 
@@ -289,21 +336,28 @@ function displayPerformanceChart(results) {
         value.textContent = item.time + " ms";
 
         track.appendChild(bar);
+
         row.append(label, track, value);
+
         chart.appendChild(row);
     });
 }
 
+// RUN PERFORMANCE TEST
+
 async function runPerformance() {
+
     const button = $("benchmarkButton");
 
     button.disabled = true;
+
     button.textContent = "Running Test...";
 
     $("performanceMeta").textContent =
         "Measuring SHA-256 execution time...";
 
     try {
+
         const result = await api("/api/performance");
 
         const tbody = $("performanceBody");
@@ -311,6 +365,7 @@ async function runPerformance() {
         tbody.replaceChildren();
 
         result.results.forEach((item, index) => {
+
             const row = document.createElement("tr");
 
             const values = [
@@ -322,6 +377,7 @@ async function runPerformance() {
             ];
 
             values.forEach((value) => {
+
                 const cell = document.createElement("td");
 
                 cell.textContent = value;
@@ -341,23 +397,28 @@ async function runPerformance() {
         notify("Performance test completed.");
 
     } catch (error) {
+
         $("performanceMeta").textContent =
             "Performance test failed.";
 
         notify(error.message, true);
 
     } finally {
+
         button.disabled = false;
+
         button.textContent = "Run Performance Test";
     }
 }
 
 // ==========================================
-// POST-LAB: HASH ALGORITHM COMPARISON
+// POST-LAB: SHA-256 VS KECCAK-256
 // ==========================================
 
 async function compareAlgorithms() {
+
     try {
+
         const message = $("compareInput").value;
 
         const result = await postJSON("/api/compare", {
@@ -381,338 +442,7 @@ async function compareAlgorithms() {
         notify("Hash comparison completed.");
 
     } catch (error) {
+
         notify(error.message, true);
     }
 }
-
-// ==========================================
-// BLOCKCHAIN DISPLAY
-// ==========================================
-
-function createBlockField(label, value) {
-    const field = document.createElement("div");
-    field.className = "block-field";
-
-    const name = document.createElement("span");
-    name.textContent = label;
-
-    const content = document.createElement("strong");
-    content.textContent = value;
-
-    field.append(name, content);
-
-    return field;
-}
-
-function createHashField(label, value) {
-    const wrapper = document.createElement("div");
-
-    const heading = document.createElement("label");
-    heading.textContent = label;
-
-    const hash = document.createElement("div");
-    hash.className = "hash-value";
-    hash.textContent = value;
-
-    wrapper.append(heading, hash);
-
-    return wrapper;
-}
-
-function renderBlockchain(chain, validation) {
-    currentBlockchain = chain;
-
-    const container = $("blockchainList");
-    const select = $("tamperIndex");
-
-    container.replaceChildren();
-    select.replaceChildren();
-
-    const placeholder = document.createElement("option");
-
-    placeholder.value = "";
-
-    placeholder.textContent = chain.length > 1
-        ? "Select a block"
-        : "No transaction blocks available";
-
-    select.appendChild(placeholder);
-
-    chain.forEach((block, index) => {
-
-        // Show link between consecutive blocks.
-        if (index > 0) {
-            const link = document.createElement("div");
-
-            link.className = "chain-link";
-
-            const arrow = document.createElement("span");
-            arrow.textContent = "↓";
-
-            const text = document.createElement("div");
-
-            text.textContent =
-                "Linked using previous block hash";
-
-            link.append(arrow, text);
-            container.appendChild(link);
-        }
-
-        const card = document.createElement("article");
-
-        card.className = "block-card";
-
-        if (
-            !validation.valid &&
-            validation.blockIndex === index
-        ) {
-            card.classList.add("invalid-block");
-        }
-
-        const header = document.createElement("div");
-        header.className = "block-header";
-
-        const title = document.createElement("h3");
-
-        title.textContent = index === 0
-            ? "Genesis Block"
-            : `Block ${block.index}`;
-
-        const badge = document.createElement("span");
-        badge.className = "block-index";
-
-        badge.textContent = `INDEX: ${block.index}`;
-
-        header.append(title, badge);
-
-        const details = document.createElement("div");
-        details.className = "block-details";
-
-        details.append(
-            createBlockField("Index", block.index),
-
-            createBlockField(
-                "Timestamp",
-                new Date(block.timestamp).toLocaleString()
-            ),
-
-            createBlockField("Data", block.data),
-
-            createBlockField("Sender", block.sender),
-
-            createBlockField("Receiver", block.receiver),
-
-            createBlockField(
-                "Amount",
-                "₹" + block.amount
-            ),
-
-            createBlockField("Nonce", block.nonce)
-        );
-
-        card.append(
-            header,
-            details,
-
-            createHashField(
-                "Previous Hash",
-                block.previousHash
-            ),
-
-            createHashField(
-                "Current Hash",
-                block.hash
-            )
-        );
-
-        container.appendChild(card);
-
-        if (index > 0) {
-            const option =
-                document.createElement("option");
-
-            option.value = index;
-
-            option.textContent =
-                `Block ${index} — ${block.data}`;
-
-            select.appendChild(option);
-        }
-    });
-
-    showStatus(
-        "chainStatus",
-        validation.message,
-        validation.valid
-    );
-}
-
-// ==========================================
-// LOAD BLOCKCHAIN
-// ==========================================
-
-async function loadBlockchain() {
-    try {
-        const result = await api("/api/blockchain");
-
-        renderBlockchain(
-            result.blockchain,
-            result.validation
-        );
-
-    } catch (error) {
-        showStatus(
-            "chainStatus",
-            error.message,
-            false
-        );
-    }
-}
-
-// ==========================================
-// ADD BLOCK
-// ==========================================
-
-async function addBlock(event) {
-    event.preventDefault();
-
-    try {
-        const data = $("blockData").value.trim();
-        const sender = $("sender").value.trim();
-        const receiver = $("receiver").value.trim();
-
-        const amount = $("amount").valueAsNumber;
-        const nonce = $("nonce").valueAsNumber;
-
-        if (!data || !sender || !receiver) {
-            throw new Error("Fill all required fields.");
-        }
-
-        if (!Number.isFinite(amount) || amount <= 0) {
-            throw new Error("Enter a valid amount.");
-        }
-
-        if (!Number.isSafeInteger(nonce) || nonce < 0) {
-            throw new Error("Enter a valid nonce.");
-        }
-
-        const result = await postJSON(
-            "/api/blockchain/add",
-            {
-                data,
-                sender,
-                receiver,
-                amount,
-                nonce
-            }
-        );
-
-        renderBlockchain(
-            result.blockchain,
-            result.validation
-        );
-
-        notify(result.message);
-
-    } catch (error) {
-        notify(error.message, true);
-    }
-}
-
-// ==========================================
-// VALIDATE BLOCKCHAIN
-// ==========================================
-
-async function validateChain() {
-    try {
-        const result = await api(
-            "/api/blockchain/validate"
-        );
-
-        renderBlockchain(currentBlockchain, result);
-
-        notify(result.message, !result.valid);
-
-    } catch (error) {
-        notify(error.message, true);
-    }
-}
-
-// ==========================================
-// TAMPER WITH BLOCK
-// ==========================================
-
-async function tamperBlock() {
-    try {
-        const selected = $("tamperIndex").value;
-
-        if (!selected) {
-            throw new Error("Select a transaction block.");
-        }
-
-        const index = Number(selected);
-        const data = $("tamperData").value.trim();
-
-        if (!data) {
-            throw new Error("Enter modified block data.");
-        }
-
-        const result = await postJSON(
-            "/api/blockchain/tamper",
-            { index, data }
-        );
-
-        renderBlockchain(
-            result.blockchain,
-            result.validation
-        );
-
-        notify("Block tampered. Integrity check failed.", true);
-
-    } catch (error) {
-        notify(error.message, true);
-    }
-}
-
-// ==========================================
-// RESET BLOCKCHAIN
-// ==========================================
-
-async function resetChain() {
-    const confirmed = window.confirm(
-        "Reset blockchain? All transaction blocks will be removed."
-    );
-
-    if (!confirmed) {
-        return;
-    }
-
-    try {
-        const result = await postJSON(
-            "/api/blockchain/reset"
-        );
-
-        renderBlockchain(
-            result.blockchain,
-            result.validation
-        );
-
-        notify(result.message);
-
-    } catch (error) {
-        notify(error.message, true);
-    }
-}
-
-// ==========================================
-// INITIALIZE APPLICATION
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", () => {
-    $("blockForm").addEventListener(
-        "submit",
-        addBlock
-    );
-
-    loadBlockchain();
-});

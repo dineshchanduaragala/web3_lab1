@@ -78,7 +78,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: #111827;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
 }
 
@@ -95,6 +95,7 @@ body {
     white-space: nowrap;
     font-size: 14px;
     font-weight: 600;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover {
@@ -193,8 +194,7 @@ label {
 }
 
 input,
-textarea,
-select {
+textarea {
     width: 100%;
     background: var(--background);
     color: var(--text);
@@ -211,8 +211,7 @@ textarea {
 }
 
 input:focus,
-textarea:focus,
-select:focus {
+textarea:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px #38bdf81a;
 }
@@ -270,16 +269,6 @@ button.secondary:hover {
     background: #334155;
 }
 
-button.danger {
-    background: #7f1d1d;
-    color: #fecaca;
-    border: 1px solid #991b1b;
-}
-
-button.danger:hover {
-    background: #991b1b;
-}
-
 button.small {
     font-size: 12px;
     padding: 8px 12px;
@@ -289,6 +278,12 @@ button.small {
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
 }
 
 /* ==========================================
@@ -321,6 +316,10 @@ button:disabled {
     color: var(--muted);
     font-size: 13px;
     margin: 10px 0;
+}
+
+#fileDetails {
+    overflow-wrap: anywhere;
 }
 
 /* ==========================================
@@ -457,81 +456,6 @@ tbody tr:hover {
 }
 
 /* ==========================================
-   BLOCKCHAIN
-========================================== */
-
-.blockchain-list {
-    margin: 25px 0;
-}
-
-.block-card {
-    padding: 22px;
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--success);
-    border-radius: 10px;
-}
-
-.block-card.invalid-block {
-    border-left-color: var(--danger);
-}
-
-.block-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.block-index {
-    font-size: 12px;
-    color: var(--primary);
-}
-
-.block-details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.block-field {
-    background: var(--surface);
-    padding: 12px;
-    border-radius: 6px;
-    overflow-wrap: anywhere;
-}
-
-.block-field span {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.block-field strong {
-    font-size: 14px;
-}
-
-.chain-link {
-    text-align: center;
-    color: var(--primary);
-    padding: 10px;
-    font-size: 13px;
-}
-
-.chain-link span {
-    display: block;
-    font-size: 24px;
-}
-
-.tamper-panel {
-    border: 1px dashed #991b1b;
-    border-radius: 10px;
-    padding: 20px;
-    background: #450a0a22;
-}
-
-/* ==========================================
    NOTIFICATION
 ========================================== */
 
@@ -574,6 +498,7 @@ footer {
 ========================================== */
 
 @media (max-width: 768px) {
+
     .overview {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -612,11 +537,8 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .three-columns {
-        grid-template-columns: 1fr;
-    }
 
-    .block-details {
+    .three-columns {
         grid-template-columns: 1fr;
     }
 
@@ -631,5 +553,10 @@ footer {
 
     .hash-value {
         font-size: 12px;
+    }
+
+    .toast {
+        right: 12px;
+        bottom: 12px;
     }
 }
